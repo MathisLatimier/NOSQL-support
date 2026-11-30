@@ -6,8 +6,16 @@ await client.connect();
 
 const products = client.db("marketplace").collection("products")
 
-const result = await products.find().toArray();
+// $elemMatch : les deux conditions doivent porter sur la meme variante
+const result = await products.find({
+    variants: {
+        $elemMatch: {
+            price: { $lt: 1600 },
+            stock: { $gt: 0 },
+        },
+    },
+}).toArray();
 
-console.log(result);
+console.dir(result, { depth: null });
 
 await client.close()
